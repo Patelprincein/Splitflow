@@ -1,0 +1,57 @@
+# SplitFlow Project Requirements (Enhanced)
+
+## Project Vision
+To create a premium, cross-platform expense sharing application that rivals Splitwise, focusing on user experience, real-time synchronization, and comprehensive financial tracking.
+
+## Core Features (MVP)
+### 1. User Account & Security
+- **Secure Authentication**: Email/Username & Password login with JWT.
+- **Profile Management**: Profile picture (avatar), currency preference, timezone.
+- **Friend System**: Add friends by username/email to quickly add them to groups or individual expenses.
+
+### 2. Group Management
+- **Rich Group Details**: Group cover photos, descriptions, categories (Trip, Home, Couple).
+- **Group Balances**: Visualization of who owes whom in the group.
+- **Invites**: Invite links or codes for easy group joining.
+
+### 3. Expense Tracking (The Core)
+- **Flexible Splitting Options**:
+    - **Split Equally**: Default.
+    - **Split by Exact Amounts**: Manually enter amounts.
+    - **Split by Percentages**: % based distribution.
+    - **Split by Shares**: For unequal consumption (e.g., 2 shares vs 1 share).
+- **Expense Details**: Categories, date, time, receipt images, notes.
+- **Multi-Payer**: Support expenses where multiple people paid.
+
+### 4. Settlement
+- **Settle Up**: Record cash/transfer payments to zero out balances.
+- **Simplify Debts**: (Future Algorithm) Minimize total number of transactions in a group.
+
+## Advanced Features (Differentiation)
+- **Activity Feed**: Global and Group-level feed of all activities (added expense, modified, comments).
+- **Comments & Threads**: Chat context on specific expenses ("What was this for?").
+- **Recent Activity**: Dashboard widget showing latest changes.
+- **Notifications**: Push notifications for mobile, toaster notifications for web.
+
+## Platform Specifics
+### Mobile App (React Native)
+- **Offline Mode**: View data and add expenses while offline; sync when online.
+- **Haptic Feedback**: Premium feel for interactions.
+- **Native Sharing**: Share payment reminders via WhatsApp/Message.
+
+### Web App (React)
+- **Dashboard**: High-level view of total owed/owing across all groups.
+- **Shortcuts**: Quick-add expense modal accessible from anywhere.
+- **Responsive Design**: Works on tablets and mobile web cleanly.
+
+## Technical Requirements
+- **Backend**: Python FastAPI (High performance, auto-docs).
+- **Database**: PostgreSQL (Better than SQLite for production features like currency/concurrency).
+- **API**: RESTful API with potential for WebSockets (for real-time updates).
+- **Storage**: Cloud storage (AWS S3 or similar) for receipt images/avatars.
+
+## Future Roadmap (Post-MVP)
+- **Recurring Expenses**: Auto-add rent/subscription bills.
+- **Currency Conversion**: Auto-convert expenses to user's home currency.
+- **Receipt Scanning**: OCR to auto-fill expense details.
+- **Export**: PDF/CSV export for accounting.
